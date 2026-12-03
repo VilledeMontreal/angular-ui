@@ -1,6 +1,6 @@
 <div
   class="bao-text-field-wrapper"
-  [class.bao-text-field-error]="error"
+  [class.bao-text-field-error]="isInvalid"
   [class.bao-text-field-filled]="isFilled"
   (keydown.escape)="closeInfo()"
 >
@@ -45,7 +45,7 @@
       [attr.placeholder]="placeholder || null"
       [required]="required"
       [disabled]="disabled"
-      [attr.aria-invalid]="error ? 'true' : null"
+      [attr.aria-invalid]="isInvalid ? 'true' : null"
       [attr.aria-describedby]="describedBy"
       (input)="onInput($event)"
       (blur)="onBlur()"

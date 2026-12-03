@@ -150,6 +150,12 @@ describe('BaoTextFieldComponent', () => {
     ).nativeElement as HTMLElement;
     expect(counter.getAttribute('data-state')).toBe('error');
     expect(counter.textContent?.trim()).toBe('Caractère en trop : 1');
+    expect(inputEl().getAttribute('aria-invalid')).toBe('true');
+    expect(
+      fixture.debugElement
+        .query(By.css('.bao-text-field-wrapper'))
+        .nativeElement.classList.contains('bao-text-field-error')
+    ).toBe(true);
   });
 
   it('opens and closes the info panel with the button and Escape', () => {

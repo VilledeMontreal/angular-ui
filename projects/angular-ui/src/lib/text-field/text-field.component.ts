@@ -90,6 +90,11 @@ export class BaoTextFieldComponent implements ControlValueAccessor {
     return this.value.length > 0;
   }
 
+  /** Invalid when an error is given or when the value exceeds maxLength. */
+  get isInvalid(): boolean {
+    return this.error || this.counterState === 'error';
+  }
+
   get showClear(): boolean {
     return this.isFilled && !this.disabled;
   }

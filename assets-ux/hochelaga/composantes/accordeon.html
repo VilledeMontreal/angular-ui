@@ -1,0 +1,273 @@
+<!-- Hochelaga — Accordéon — balisage officiel (boîte à outils HTML/CSS)
+     Source : https://zeroheight.com/575tugn0n/p/857fb8
+     Les classes pl-* servent uniquement à la mise en page de la démo Zeroheight : ne pas les reprendre.
+     Corrigé par rapport à l’exemple Zeroheight : balises </a> fermant des <span> (en-têtes désactivés). -->
+<h4 class="pl-pattern-subtitle">Accordéon avec encadré</h4>
+<div class="pl-mb-4">
+  <div id="accordion" class="accordeon-framed" role="tablist" aria-multiselectable="true">
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseFramedHeadingOne">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseFramedItemOne" aria-expanded="false" aria-controls="collapseFramedItemOne">
+            <span>Titre</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseFramedItemOne" class="collapse " role="tabpanel" aria-labelledby="collapseFramedHeadingOne">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseFramedHeadingTwo">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseFramedItemTwo" aria-expanded="false" aria-controls="collapseFramedItemTwo">
+            <span>Titre</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseFramedItemTwo" class="collapse " role="tabpanel" aria-labelledby="collapseFramedHeadingTwo">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseFramedHeadingThree">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseFramedItemThree" aria-expanded="false" aria-controls="collapseFramedItemThree">
+            <span>Titre</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseFramedItemThree" class="collapse " role="tabpanel" aria-labelledby="collapseFramedHeadingThree">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseFramedHeadingFour">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseFramedItemFour" aria-expanded="false" aria-controls="collapseFramedItemFour">
+            <span>Titre</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseFramedItemFour" class="collapse " role="tabpanel" aria-labelledby="collapseFramedHeadingFour">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseFramedHeadingFive">
+        <div class="collapsible-title">
+          <span class="disabled" aria-expanded="false">
+            <span>Titre</span>
+          </span>
+        </div>
+      </div>
+      <div id="" class="collapse " role="tabpanel" aria-labelledby="collapseFramedHeadingFive">
+      </div>
+    </div>
+  </div></div>
+
+<h4 class="pl-pattern-subtitle">Accordéon en liste (Large)</h4>
+<div class="pl-mb-4">
+  <div id="accordion" class="accordeon-listed accordeon-listed-lg" role="tablist" aria-multiselectable="true">
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedLgHeadingOne">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseListedLgItemOne" aria-expanded="false" aria-controls="collapseListedLgItemOne">
+            <span>Titre</span>
+            <span class="collapsible-subtitle">Sous-titre ou description</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseListedLgItemOne" class="collapse " role="tabpanel" aria-labelledby="collapseListedLgHeadingOne">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedLgHeadingTwo">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseListedLgItemTwo" aria-expanded="false" aria-controls="collapseListedLgItemTwo">
+            <span>Titre</span>
+            <span class="collapsible-subtitle">Sous-titre ou description</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseListedLgItemTwo" class="collapse " role="tabpanel" aria-labelledby="collapseListedLgHeadingTwo">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedLgHeadingThree">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseListedLgItemThree" aria-expanded="false" aria-controls="collapseListedLgItemThree">
+            <span>Titre</span>
+            <span class="collapsible-subtitle">Sous-titre ou description</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseListedLgItemThree" class="collapse " role="tabpanel" aria-labelledby="collapseListedLgHeadingThree">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedLgHeadingFour">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseListedLgItemFour" aria-expanded="false" aria-controls="collapseListedLgItemFour">
+            <span>Titre</span>
+            <span class="collapsible-subtitle">Sous-titre ou description</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseListedLgItemFour" class="collapse " role="tabpanel" aria-labelledby="collapseListedLgHeadingFour">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedLgHeadingFive">
+        <div class="collapsible-title">
+          <span class="disabled" aria-expanded="false">
+            <span>Titre</span>
+            <span class="collapsible-subtitle">Sous-titre ou description</span>
+          </span>
+        </div>
+      </div>
+      <div id="" class="collapse " role="tabpanel" aria-labelledby="collapseListedLgHeadingFive">
+      </div>
+    </div>
+  </div></div>
+
+<h4 class="pl-pattern-subtitle">Accordéon en liste (Medium, défaut)</h4>
+<div class="pl-mb-4">
+  <div id="accordion" class="accordeon-listed" role="tablist" aria-multiselectable="true">
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedHeadingOne">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseListedItemOne" aria-expanded="false" aria-controls="collapseListedItemOne">
+            <span>Titre</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseListedItemOne" class="collapse " role="tabpanel" aria-labelledby="collapseListedHeadingOne">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedHeadingTwo">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseListedItemTwo" aria-expanded="false" aria-controls="collapseListedItemTwo">
+            <span>Titre</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseListedItemTwo" class="collapse " role="tabpanel" aria-labelledby="collapseListedHeadingTwo">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedHeadingThree">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseListedItemThree" aria-expanded="false" aria-controls="collapseListedItemThree">
+            <span>Titre</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseListedItemThree" class="collapse " role="tabpanel" aria-labelledby="collapseListedHeadingThree">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="collapsible-item">
+      <div class="collapsible-header" role="tab" id="collapseListedHeadingFour">
+        <div class="collapsible-title">
+          <a data-toggle="collapse" href="#" data-target="#collapseListedItemFour" aria-expanded="false" aria-controls="collapseListedItemFour">
+            <span>Titre</span>
+          </a>
+        </div>
+      </div>
+      <div id="collapseListedItemFour" class="collapse " role="tabpanel" aria-labelledby="collapseListedHeadingFour">
+        <div class="collapsible-block">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+<h4 class="pl-pattern-subtitle">Accordéon en liste (Small)</h4>
+<div id="accordion" class="accordeon-listed accordeon-listed-sm" role="tablist" aria-multiselectable="true">
+  <div class="collapsible-item">
+    <div class="collapsible-header" role="tab" id="collapseListedSmHeadingOne">
+      <div class="collapsible-title">
+        <a data-toggle="collapse" href="#" data-target="#collapseListedSmItemOne" aria-expanded="false" aria-controls="collapseListedSmItemOne">
+          <span>Titre</span>
+        </a>
+      </div>
+    </div>
+    <div id="collapseListedSmItemOne" class="collapse " role="tabpanel" aria-labelledby="collapseListedSmHeadingOne">
+      <div class="collapsible-block">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+    </div>
+  </div>
+  <div class="collapsible-item">
+    <div class="collapsible-header" role="tab" id="collapseListedSmHeadingTwo">
+      <div class="collapsible-title">
+        <a data-toggle="collapse" href="#" data-target="#collapseListedSmItemTwo" aria-expanded="false" aria-controls="collapseListedSmItemTwo">
+          <span>Titre</span>
+        </a>
+      </div>
+    </div>
+    <div id="collapseListedSmItemTwo" class="collapse " role="tabpanel" aria-labelledby="collapseListedSmHeadingTwo">
+      <div class="collapsible-block">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+    </div>
+  </div>
+  <div class="collapsible-item">
+    <div class="collapsible-header" role="tab" id="collapseListedSmHeadingThree">
+      <div class="collapsible-title">
+        <a data-toggle="collapse" href="#" data-target="#collapseListedSmItemThree" aria-expanded="false" aria-controls="collapseListedSmItemThree">
+          <span>Titre</span>
+        </a>
+      </div>
+    </div>
+    <div id="collapseListedSmItemThree" class="collapse " role="tabpanel" aria-labelledby="collapseListedSmHeadingThree">
+      <div class="collapsible-block">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+    </div>
+  </div>
+  <div class="collapsible-item">
+    <div class="collapsible-header" role="tab" id="collapseListedSmHeadingFour">
+      <div class="collapsible-title">
+        <a data-toggle="collapse" href="#" data-target="#collapseListedSmItemFour" aria-expanded="false" aria-controls="collapseListedSmItemFour">
+          <span>Titre</span>
+        </a>
+      </div>
+    </div>
+    <div id="collapseListedSmItemFour" class="collapse " role="tabpanel" aria-labelledby="collapseListedSmHeadingFour">
+      <div class="collapsible-block">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+    </div>
+  </div>
+</div>

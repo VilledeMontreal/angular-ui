@@ -1,0 +1,62 @@
+<!-- Hochelaga — Étapes — balisage officiel (boîte à outils HTML/CSS)
+     Source : https://zeroheight.com/575tugn0n/p/11614f
+     Les classes pl-* servent uniquement à la mise en page de la démo Zeroheight : ne pas les reprendre.
+     Corrigé par rapport à l’exemple Zeroheight : texte de rappel « voir doc zeroHeight » retiré des libellés accessibles. -->
+<div class="w-256">
+  <nav class="nav-menu-items nav-wizard " aria-label="Navigation par étape">
+    <ul class="menu-items menu-items-column">
+      <li>
+        <a class="menu-item" href="#">
+          <span class="icon icon-check-circle-full icon-color-success" aria-hidden="true"></span><span class="sr-only">Étape 1 complétée</span>
+          
+          <span class="menu-item-label">Libellé</span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" href="#">
+          <span class="icon icon-check-circle-full icon-color-success" aria-hidden="true"></span><span class="sr-only">Étape 2 complétée</span>
+          
+          <span class="menu-item-label">Libellé long</span>
+        </a>
+      </li>
+      <li>
+        <span class="menu-item">
+          
+          <span class="circle"><span class="sr-only">Étape </span>3</span>
+          <span class="menu-item-label">Libellé très long</span>
+        </span>
+          <ul class="sub-menu-items">
+            <li>
+              <a class="sub-menu-item" href="#">
+                <span class="sub-menu-item-label">Libellé de sous-page</span>
+              </a>
+            </li>
+            <li>
+              <a class="sub-menu-item active" href="#" aria-current="step">
+                <span class="sub-menu-item-label">Libellé de sous-page</span>
+              </a>
+            </li>
+            <li>
+              <span class="sub-menu-item disabled" aria-disabled="true">
+                <span class="sub-menu-item-label">Libellé de sous-page</span>
+              </span>
+            </li>
+          </ul>
+      </li>
+      <li>
+        <span class="menu-item disabled" aria-disabled="true">
+          
+          <span class="circle"><span class="sr-only">Étape </span>4</span>
+          <span class="menu-item-label">Libellé</span>
+        </span>
+      </li>
+      <li>
+        <span class="menu-item disabled" aria-disabled="true">
+          
+          <span class="circle"><span class="sr-only">Étape </span>5</span>
+          <span class="menu-item-label">Désactivé</span>
+        </span>
+      </li>
+    </ul>
+  </nav>
+</div>

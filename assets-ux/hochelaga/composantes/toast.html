@@ -1,0 +1,42 @@
+<!-- Hochelaga — Toast — balisage officiel (boîte à outils HTML/CSS)
+     Source : https://zeroheight.com/575tugn0n/p/29e96e
+     Les classes pl-* servent uniquement à la mise en page de la démo Zeroheight : ne pas les reprendre.
+     Corrigé par rapport à l’exemple Zeroheight : aria-label générique remplacé. -->
+<div class="toast show toast-info" role="alert" aria-live="assertive" aria-atomic="true">
+  <div class="toast-icon">
+    <span class="icon icon-info" aria-hidden="true"></span>
+  </div>
+  <div class="toast-body">
+    Message qui définit la longueur de la boîte.
+  </div>
+</div>
+
+<div class="toast show toast-success" role="alert" aria-live="assertive" aria-atomic="true">
+  <div class="toast-icon">
+    <span class="icon icon-check-circle" aria-hidden="true"></span>
+  </div>
+  <div class="toast-body">
+    Message qui définit la longueur de la boîte.
+  </div>
+  <div class="toast-action">
+    <button type="button" class="btn " >Libellé</button>
+  </div>
+</div>
+
+<div class="toast show toast-danger" role="alert" aria-live="assertive" aria-atomic="true">
+  <div class="toast-icon">
+    <span class="icon icon-error" aria-hidden="true"></span>
+  </div>
+  <div class="toast-body">
+    Message qui définit la longueur de la boîte.
+  </div>
+  <div class="toast-action">
+    <button type="button" class="btn btn-swap-label-sm"  aria-label="Autres actions" data-toggle="dropdown">
+        <span class="icon icon-refresh" aria-hidden="true"></span>
+        <span class="btn-label">Libellé</span>
+    </button>
+    <button type="button" class="btn btn-icon" data-dismiss="toast" aria-label="Fermer">
+      <span class="icon icon-x" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>

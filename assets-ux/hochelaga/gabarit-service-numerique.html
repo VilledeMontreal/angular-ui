@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--
+  Gabarit Hochelaga — service numérique citoyen avec formulaire à étapes
+  Reproduit le gabarit officiel « Formulaires avec étapes » (Zeroheight › Gabarits) : disposition et espacements mesurés
+  sur les maquettes bureau, tablette et mobile. Voir references/hochelaga.md et references/hochelaga-implementation.md.
+
+  Structure : barre de navigation service numérique › étapes (+ encadré dessous) › titre d'étape › messages › champs › Précédent/Suivant.
+  Copier ce fichier, puis remplacer le contenu marqué « À REMPLACER ». Balisage des composantes : assets/hochelaga/composantes/*.html.
+-->
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Titre : « [N erreurs - ]Étape (étape X sur Y) – Nom du service – Ville de Montréal » -->
+  <title>Étape en cours (étape 2 sur 3) – Nom du service – Ville de Montréal</title>
+  <!-- Boîte à outils Hochelaga (montreal.ca) : feuille « shell » (portée .shell-style) + feuille du site -->
+  <link rel="stylesheet" href="https://montreal.ca/shell/stylesheets/style.css?v=3.94.0">
+  <link rel="stylesheet" href="https://montreal.ca/style2.css?v=4.83.0">
+  <style>
+    /* ---- Gabarit « Formulaires avec étapes » : valeurs mesurées sur les maquettes officielles ---- */
+    html { scroll-padding-top: 96px; }                                    /* barre fixe : le focus ne passe pas dessous (WCAG 2.4.11) */
+    .main-navbar-service { position: sticky; top: 0; }                   /* barre fixe par défaut (Hochelaga) */
+    .layout { display: grid; grid-template-columns: minmax(240px, 352px) minmax(0, 640px); column-gap: clamp(32px, 9vw, 128px);
+              justify-content: center; max-width: 1152px; margin: 0 auto; padding: 64px 16px; }
+    .layout-main { padding-top: 24px; min-width: 0; }                    /* le titre s'aligne sur la première étape */
+    .layout-side { align-self: start; }
+    .layout-side .encart { margin-top: 64px; }                            /* encadré à 64 px sous les étapes */
+    .shell-style .steps-toggle { display: none; }
+    .step-title { margin-bottom: 8px; }
+    .shell-style .form-group { margin-bottom: 32px; }                     /* 32 px entre deux champs (16 px par défaut dans la boîte à outils) */
+    .shell-style .alert { margin-bottom: 32px; }                          /* 32 px entre messages et avant le premier champ */
+    .shell-style .form-section-title { margin: 64px 0 16px; }             /* rubrique : espacement doublé entre groupes */
+    .shell-style .form-section-title:first-child { margin-top: 0; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 64px; padding-top: 32px; border-top: 1px solid #ced4da; }
+    .shell-style .nav-wizard, .shell-style .nav-wizard .menu-items-column { height: auto; }   /* sinon la liste s'étire à 100 % */
+    /* Bordure des champs : couleur Secondary (#637381, 4,88:1), comme dans Zeroheight. Montréal.ca sert encore #ced4da (1,49:1, échoue WCAG 1.4.11).
+       À retirer quand la feuille de montreal.ca sera à jour. Le focus garde son anneau bleu ; l’état .is-invalid reste rouge (règle plus spécifique). */
+    .shell-style .form-control, .shell-style .custom-select { border-color: #637381; }
+    .shell-style [hidden] { display: none !important; }                   /* sinon .d-flex (!important) l'emporte sur hidden */
+    .shell-style fieldset.form-group > legend { color: #212529; font-weight: 700; font-size: 1rem; line-height: 1.5rem; }
+    /* Groupe radio ou cases en erreur : seuls le contour des boutons et le message passent en rouge ; les libellés gardent leur couleur
+       (la boîte à outils les met en #851a00). */
+    .shell-style .custom-control-input.is-invalid ~ .custom-control-label { color: #212529; }
+    /* Panneau des étapes (tablette, mobile) : en-tête gris, fermeture à gauche, étapes puis encadré */
+    .shell-style #modal-etapes .modal-header { background: #f8f9fa; border-bottom: 0; min-height: 56px; justify-content: flex-start; align-items: center; }
+    .shell-style #modal-etapes .modal-header .close { position: static; order: -1; margin: 0; }
+    #encadre-slot-panel { padding: 32px 16px 16px; }
+    @media (max-width: 991.98px) {
+      .layout { grid-template-columns: minmax(0, 712px); padding: 32px 32px 64px; }
+      .layout-side { display: none; }
+      .shell-style .layout-main { padding-top: 0; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 32px; align-content: start; }
+      .layout-main > * { grid-column: 2; }
+      .shell-style .layout-main > .steps-toggle { display: inline-flex; grid-column: 1; grid-row: 1; align-self: start; }
+      #modal-etapes .modal-dialog { margin: 0; width: 320px; max-width: 320px; height: 100vh; max-height: 100vh; }
+      #modal-etapes .modal-content { height: 100%; border-radius: 0; }
+    }
+    @media (max-width: 575.98px) {
+      html { scroll-padding-top: 72px; }
+      .layout { display: block; padding: 32px 16px 64px; }
+      .shell-style .layout-main { display: block; }
+      .shell-style .layout-main > .steps-toggle { display: inline-flex; margin-bottom: 32px; }
+      .step-title { font-size: 20px; line-height: 28px; }
+      #modal-etapes .modal-dialog { width: 100%; max-width: none; }
+    }
+  </style>
+</head>
+<body class="shell-style">
+
+<a class="sr-only sr-only-focusable" href="#contenu">Aller au contenu</a>
+
+<!-- ===== Barre de navigation service numérique ===== -->
+<nav>
+  <div class="navbar navbar-light main-navbar navbar-expand w-100 main-navbar-service" role="navigation">
+    <a class="navbar-brand" href="https://montreal.ca" aria-label="Page d’accueil de la Ville de Montréal">
+      <div class="d-none d-md-flex"><svg id="logo-mtl-rosace" focusable="false" aria-hidden="true" viewBox="0 0 184.6 39.3" xml:space="preserve"> <polyline class="letter" points="0,6.6 6.1,6.6 13.9,27.9 14,27.9 21.8,6.6 27.7,6.6 27.7,32.8 23.6,32.8 23.6,10.2 23.5,10.2 15.2,32.8 11.8,32.8 3.5,10.2 3.4,10.2 3.4,32.8 0,32.8 0,6.6"/> <path class="letter" d="M39.3,31.6c3.7,0,4.1-4.6,4.1-7.9c0-3.3-0.4-7.9-4.1-7.9c-3.6,0-4.1,4.6-4.1,7.9C35.2,27.1,35.7,31.6,39.3,31.6 M30.7,23.8 c0-6.1,2.9-9.4,8.6-9.4s8.6,3.3,8.6,9.4s-2.9,9.4-8.6,9.4S30.7,29.9,30.7,23.8z"/> <path class="letter" d="M51.1,14.7h4.1V19h0.1c0.7-1.3,2.5-4.7,6.8-4.7c3.4,0,4.9,2.7,4.9,5.3v13.2h-4.1V21.5c0-2.3-0.4-4.3-2.5-4.3 c-4.1,0-5.2,5.9-5.2,8.2v7.5h-4.1L51.1,14.7"/> <path class="letter"d="M82,32.9c-0.8,0.2-1.9,0.3-2.9,0.3c-3.9,0-6.1-1.1-6.1-4.6V16.7h-3.1v-2H73v-4.2l4.1-2.3v6.6h5.3v2h-5.3v10.4 c0,2.7,0.3,3.9,2.9,3.9c0.7,0,1.4-0.1,1.9-0.3L82,32.9"/> <path class="letter" d="M85.1,14.7h4.1v4.6h0.1c1.3-2.4,2.7-4.7,6.3-5v4c-4,0.1-6.4,1.4-6.4,6.2v8.3h-4.1V14.7"/> <path class="letter" d="M105.8,6.6h4.3l-4,5H103L105.8,6.6 M108.8,20c0-1.4-0.5-4.1-3.6-4.1c-3.2,0-3.8,3-3.9,4.1H108.8z M112.5,32.2 c-1.7,0.6-3.2,1-5.7,1c-5.4,0-9.7-3-9.7-10.2c0-5,2.2-8.6,8.3-8.6c6.3,0,7.5,3.9,7.5,7.4h-11.7c0,3.6,1.7,9.5,7.6,9.5 c1.3,0,2.5-0.2,3.7-0.8V32.2z"/> <path class="letter" d="M126.1,24.3c-1.7,0.1-6.4,0.5-6.4,3.8c0,1.6,1,2.7,2.4,2.7s4-1.3,4-4.4V24.3 M126.1,30.3L126.1,30.3 c-0.7,1.1-2.5,2.9-5.6,2.9s-5.3-2-5.3-4.5c0-5.6,8.3-5.8,10.9-6v-1.6c0-2,0-5.2-2.7-5.2c-2.5,0-3,1.8-3.2,3.9h-4.3 c0.2-2.7,1.4-5.5,7.5-5.5c6.4,0,6.9,3.3,6.9,6.8v11.6h-4.1L126.1,30.3L126.1,30.3z"/> <rect class="letter"x="134.5" y="6.6" width="4.1" height="26.2"/> <path class="rosace" d="M167.3,36c-0.8-0.8-1.3-1.9-1.3-3.1V22.7c0-1.3,1.2-1.9,1.9-1.9h10.3c2.1,0,4.4,1.7,4.4,4.4c0,2.4-1.9,4.4-4.3,4.4 c-1.5,0-2.6-0.7-3.2-1.3c0,0-0.4-0.4-0.5-0.5c0.1-0.2,0.2-0.5,0.2-0.9l0,0c0-1.5-1.2-2.6-2.7-2.6c-0.7,0-1.3,0.3-1.8,0.7 c-0.5,0.5-0.8,1.2-0.8,1.9s0.3,1.4,0.8,1.9s1.1,0.7,1.9,0.7c0.4,0,0.7-0.1,0.9-0.2c0.1,0.1,0.5,0.5,0.5,0.5 c0.3,0.3,1.3,1.4,1.3,3.1l0,0c0,2.7-2.3,4.4-4.4,4.4C169.3,37.3,168.2,36.8,167.3,36 M148.7,28.3c-0.8-0.8-1.3-2-1.3-3.1 c0-1.2,0.4-2.3,1.3-3.1c0.8-0.8,1.9-1.3,3.1-1.3H162c1.3,0,2,1.1,2,1.9v10.2c0,1.2-0.5,2.3-1.3,3.1c-0.6,0.6-1.6,1.3-3.1,1.3 c-2.4,0-4.4-1.9-4.4-4.3l0,0c0-1.5,0.7-2.6,1.3-3.2c0,0,0.4-0.4,0.5-0.5c0.2,0.1,0.5,0.2,0.9,0.2c1.5,0,2.6-1.2,2.6-2.7 c0-0.7-0.3-1.3-0.7-1.8c-0.5-0.5-1.2-0.8-1.9-0.8s-1.4,0.3-1.9,0.8s-0.7,1.1-0.7,1.8l0,0c0,0.4,0.1,0.7,0.2,0.9 c-0.1,0.1-0.5,0.5-0.5,0.5c-0.3,0.3-1.4,1.3-3.1,1.3C150.6,29.6,149.5,29.1,148.7,28.3z M166,6.5c0-1.2,0.5-2.3,1.3-3.1 c0.6-0.6,1.6-1.3,3.1-1.3c1.2,0,2.3,0.5,3.1,1.3s1.3,1.9,1.3,3l0,0c0,1.5-0.7,2.6-1.3,3.2c0,0-0.4,0.4-0.5,0.5 c-0.2-0.1-0.5-0.2-0.9-0.2c-1.5,0-2.6,1.2-2.6,2.7c0,0.7,0.3,1.3,0.7,1.8c0.5,0.5,1.2,0.8,1.9,0.8l0,0c0.7,0,1.4-0.3,1.9-0.8 s0.7-1.1,0.7-1.8l0,0c0-0.4-0.1-0.7-0.2-0.9c0.1-0.1,0.5-0.5,0.5-0.5c0.3-0.3,1.4-1.3,3.1-1.3c2.7,0,4.4,2.3,4.4,4.4 c0,1.2-0.5,2.3-1.3,3.1s-1.9,1.3-3.1,1.3H168c-1.3,0-1.9-1.1-1.9-1.9L166,6.5L166,6.5z M156.5,9.7L156.5,9.7 c-0.3-0.3-1.3-1.4-1.3-3.1l0,0c0-2.7,2.3-4.4,4.4-4.4c1.2,0,2.3,0.5,3.1,1.3s1.3,1.9,1.3,3.1v10.1c0,1.3-1.1,1.9-1.9,1.9h-10.2 c-1.2,0-2.3-0.5-3.1-1.3c-0.6-0.6-1.3-1.6-1.3-3.1c0-1.2,0.5-2.3,1.3-3.1c0.8-0.8,1.9-1.3,3-1.3c1.5,0,2.6,0.7,3.2,1.3 c0,0,0.4,0.4,0.5,0.5c-0.1,0.2-0.2,0.5-0.2,0.9c0,1.5,1.2,2.6,2.7,2.6c0.7,0,1.3-0.3,1.8-0.7c0.5-0.5,0.8-1.2,0.8-1.9 s-0.3-1.4-0.8-1.9s-1.1-0.7-1.9-0.7c-0.4,0-0.7,0.1-0.9,0.2C156.9,10.1,156.5,9.7,156.5,9.7z M165,3.1c-1.3-1.9-3.3-3.1-5.5-3.1 c-3.6,0-6.5,2.9-6.5,6.5c0,0.4,0.1,0.8,0.2,1.5c-0.3-0.1-1-0.2-1.5-0.2c-3.7,0-6.5,2.8-6.5,6.4c0,2.1,1.2,4.2,3.1,5.5 c-1.9,1.3-3.1,3.3-3.1,5.4c0,3.6,2.9,6.5,6.6,6.5c0.4,0,1-0.1,1.4-0.2c-0.1,0.6-0.2,1.1-0.2,1.4c0,3.7,2.8,6.5,6.5,6.5 c2.1,0,4.1-1.1,5.4-3c1.2,1.8,3.4,3,5.5,3c3.6,0,6.4-2.9,6.4-6.5c0-0.5-0.1-1.1-0.2-1.4c0.6,0.1,1.1,0.2,1.5,0.2 c3.6,0,6.5-2.9,6.5-6.5c0-2.1-1.1-4.2-3-5.4c1.8-1.2,3-3.3,3-5.4c0-3.5-3-6.4-6.6-6.4c-0.5,0-1,0.1-1.4,0.2c0.1-0.3,0.2-1,0.2-1.5 c0-3.7-2.8-6.5-6.4-6.5C168.3,0,166.2,1.2,165,3.1z"/> </svg></div>
+      <div class="d-flex d-md-none"><svg id="logo-rosace" focusable="false" aria-hidden="true" viewBox="0 0 80 80" xml:space="preserve"> <path class="rosace" d="M40.1,6.2C37.5,2.4,33.3,0,29,0c-7.4,0-13.1,5.8-13.1,13.3c0,0.7,0.2,1.7,0.4,3c-0.7-0.1-1.9-0.4-3-0.4 C5.8,15.9,0,21.6,0,29c0,4.3,2.4,8.5,6.3,11.1c-3.9,2.6-6.2,6.7-6.2,11c0,7.2,6,13.1,13.3,13.1c0.9,0,2-0.2,2.9-0.4 C16,65,15.9,66,15.9,66.7C15.9,74.2,21.6,80,29,80c4.4,0,8.4-2.3,11-6.1c2.4,3.7,6.8,6.1,11,6.1c7.3,0,13.1-5.8,13.1-13.3 c0-1-0.2-2.1-0.4-2.9c1.3,0.3,2.2,0.4,3,0.4C74,64.2,80,58.3,80,51c0-4.3-2.3-8.5-6.1-11c3.7-2.5,6.1-6.7,6.1-11 c0-7.2-6-13.1-13.4-13.1c-0.9,0-2,0.2-2.9,0.4c0.1-0.7,0.4-2,0.4-3C64.1,5.8,58.4,0,51,0C46.8,0,42.6,2.4,40.1,6.2L40.1,6.2z M22.8,19.5L22.8,19.5c-0.6-0.6-2.7-2.8-2.7-6.4l0,0c0-5.5,4.6-8.9,8.9-8.9c2.4,0,4.6,0.9,6.3,2.6s2.6,3.9,2.6,6.3v20.6 c0,2.5-2.3,4-3.9,4H13.3c-2.3,0-4.7-0.9-6.3-2.6c-1.2-1.2-2.5-3.2-2.5-6.2c0-2.4,0.9-4.7,2.6-6.3C8.7,21,10.9,20,13.3,20 c3.1,0,5.2,1.5,6.4,2.7c0,0,0.8,0.8,1,1c-0.2,0.5-0.4,1.1-0.4,1.9c0,3,2.4,5.4,5.4,5.4c1.4,0,2.7-0.5,3.7-1.5S31,27,31,25.6 s-0.6-2.9-1.6-3.9s-2.3-1.5-3.8-1.5c-0.8,0-1.5,0.2-1.8,0.4C23.7,20.4,22.8,19.5,22.8,19.5L22.8,19.5z M42.2,13.2 c0-2.3,0.9-4.7,2.6-6.3C46,5.7,48,4.4,51,4.4c2.4,0,4.7,1,6.3,2.6c1.6,1.6,2.6,3.8,2.6,6.2l0,0c0,3.1-1.4,5.2-2.7,6.4 c0,0-0.8,0.8-1,1c-0.5-0.2-1.1-0.3-1.9-0.3c-2.9,0-5.4,2.4-5.4,5.4c0,1.4,0.5,2.7,1.5,3.7s2.5,1.6,3.9,1.6l0,0 c1.4,0,2.8-0.6,3.9-1.6c1-1,1.5-2.3,1.5-3.7l0,0c0-0.8-0.2-1.5-0.4-1.8c0.2-0.2,1-1.1,1-1.1c0.7-0.8,3-2.8,6.5-2.8 c5.5,0,8.9,4.6,8.9,8.9c0,2.4-0.9,4.6-2.6,6.3s-3.9,2.6-6.3,2.6H46.2c-2.6,0-3.9-2.3-3.9-3.9L42.2,13.2L42.2,13.2z M7,57.5 c-1.7-1.7-2.7-4-2.7-6.3c0-2.4,0.9-4.6,2.6-6.3c1.7-1.7,3.9-2.6,6.3-2.7h20.6c2.6,0,4,2.3,4,3.9v20.7c0,2.3-1,4.7-2.7,6.4 c-1.2,1.2-3.2,2.5-6.2,2.5c-4.9,0-8.9-3.9-8.9-8.8l0,0c0-3.1,1.5-5.2,2.7-6.4c0,0,0.8-0.8,1-1c0.5,0.2,1.1,0.3,1.9,0.4 c3,0,5.4-2.4,5.4-5.4c0-1.4-0.5-2.7-1.5-3.7s-2.5-1.6-3.9-1.6s-2.9,0.6-3.9,1.6s-1.5,2.3-1.5,3.8l0,0c0,0.8,0.2,1.5,0.4,1.8l-1,1.1 C19,57.9,16.7,60,13.2,60C10.8,60,8.6,59.1,7,57.5L7,57.5z M44.9,73.1c-1.7-1.7-2.7-3.9-2.7-6.3V46.1c0-2.5,2.3-3.9,3.9-4h20.7 c4.3,0,8.9,3.4,8.9,8.9c0,4.9-3.9,8.9-8.8,8.9c-3.1,0-5.2-1.5-6.4-2.7c0,0-0.8-0.8-1-1c0.2-0.5,0.3-1.1,0.3-1.9l0,0 c0-3-2.4-5.4-5.4-5.4c-1.4,0-2.7,0.5-3.7,1.5s-1.6,2.5-1.6,3.9s0.6,2.9,1.6,3.9s2.3,1.5,3.8,1.5c0.8,0,1.5-0.2,1.8-0.4l1.1,1 c0.6,0.6,2.7,2.8,2.7,6.4l0,0c0,5.5-4.6,8.9-8.9,8.9C48.8,75.7,46.6,74.8,44.9,73.1L44.9,73.1z"/> </svg></div>
+    </a>
+    <div class="navbar-separator"></div>
+    <div class="navbar-sitename">
+      <span class="sitename"><!-- À REMPLACER -->Nom du service</span>
+      <span class="font-size-xs-interface font-weight-normal text-secondary" id="save-status">Brouillon enregistré à 14 h 32</span>
+    </div>
+    <div class="ml-auto">
+      <a class="btn btn-tertiary btn-icon-right btn-squared btn-hide-label-md" href="#">
+        <span class="icon icon-log-out" aria-hidden="true"></span>
+        <span class="sr-only">Quitter</span>
+        <span class="btn-label" aria-hidden="true">Quitter</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+  <!-- ===== Colonne de gauche (bureau) : étapes puis encadré ===== -->
+  <div class="layout-side">
+    <nav class="nav-menu-items nav-wizard" aria-label="Étapes de la demande">
+      <ul class="menu-items menu-items-column" id="steps-list">
+        <li><!-- Étape complétée : lien pour revenir -->
+          <a class="menu-item" href="#">
+            <span class="icon icon-check-circle-full icon-color-success" aria-hidden="true"></span><span class="sr-only">Étape 1 complétée : </span>
+            <span class="menu-item-label">Étape complétée</span>
+          </a>
+        </li>
+        <li><!-- Étape en cours : doit être un <a> (la boîte à outils ne stylise que a.menu-item.active) -->
+          <a class="menu-item active" href="#contenu" aria-current="step">
+            <span class="circle"><span class="sr-only">Étape </span>2</span>
+            <span class="menu-item-label">Étape en cours</span>
+          </a>
+        </li>
+        <li><!-- Étape à venir -->
+          <span class="menu-item disabled" aria-disabled="true">
+            <span class="circle"><span class="sr-only">Étape </span>3</span>
+            <span class="menu-item-label">Étape à venir</span>
+          </span>
+        </li>
+      </ul>
+    </nav>
+    <div id="encadre-slot-desktop"></div>
+  </div>
+
+  <main class="layout-main" id="contenu" tabindex="-1">
+    <!-- Tablette et mobile : bouton à icône qui ouvre le panneau des étapes -->
+    <button type="button" class="btn btn-secondary btn-squared btn-icon steps-toggle" data-toggle="modal" data-target="#modal-etapes" aria-label="Voir les étapes (étape 2 sur 3 : Étape en cours)">
+      <span class="icon icon-menu" aria-hidden="true"></span>
+    </button>
+
+    <div>
+      <h1 class="h3 step-title" tabindex="-1"><!-- À REMPLACER -->Étape en cours</h1>
+      <p class="font-size-sm-interface text-secondary mb-4">Les champs marqués d’un <span class="text-danger" aria-hidden="true">*</span><span class="sr-only">astérisque</span> sont obligatoires.</p>
+      <p class="mb-5"><!-- À REMPLACER : introduction de l'étape (facultative) -->Introduction de l’étape.</p>
+
+      <!-- Résumé d'erreurs : Message ciblé négatif, affiché après une soumission en erreur.
+           Liste les champs en erreur avec une ancre, sans expliquer la correction. -->
+      <div class="alert alert-danger alert-with-icon" role="alert" tabindex="-1" id="resume-erreurs" hidden>
+        <div class="alert-icon-container"><span class="icon icon-error" aria-hidden="true"></span></div>
+        <div class="alert-content">
+          <div class="alert-heading">Le formulaire comporte des erreurs</div>
+          Veuillez vérifier les champs suivants :
+          <ul class="mb-0"><li><a href="#courriel" class="alert-link">Courriel</a></li></ul>
+        </div>
+      </div>
+
+      <form novalidate>
+        <!-- Champ de texte obligatoire, avec texte d'assistance (entre le libellé et le champ, comme dans le balisage officiel) -->
+        <div class="form-group required">
+          <label for="courriel">Courriel</label>
+          <small id="courriel-aide" class="form-text">Nous vous écrirons à cette adresse au sujet de votre demande.</small>
+          <input type="email" class="form-control" id="courriel" autocomplete="email" aria-describedby="courriel-aide courriel-erreur" required>
+          <!-- En erreur : .is-invalid + aria-invalid="true" sur le champ ; le message s'affiche seul.
+               Contenu du message : <span class="icon icon-exclamation icon-xs" aria-hidden="true"></span><span>Texte.</span>
+               (icon-exclamation, pas icon-error qui est réservée au résumé d'erreurs ; icon-xs, pas icon-sm) -->
+          <div class="invalid-feedback" id="courriel-erreur"></div>
+        </div>
+
+        <!-- Rubrique : titre h4, 64 px au-dessus, 16 px au-dessous -->
+        <h2 class="h4 form-section-title">Rubrique</h2>
+
+        <!-- Boutons radio : un groupe = fieldset + legend (l'exemple officiel utilise un <label> non relié) -->
+        <fieldset class="form-group required">
+          <legend>Votre choix</legend>
+          <div class="custom-control custom-radio">
+            <input type="radio" id="choix-1" name="choix" class="custom-control-input" value="1" aria-describedby="choix-erreur">
+            <label class="custom-control-label" for="choix-1">Première option</label>
+          </div>
+          <div class="custom-control custom-radio">
+            <input type="radio" id="choix-2" name="choix" class="custom-control-input" value="2" aria-describedby="choix-erreur">
+            <label class="custom-control-label" for="choix-2">Deuxième option</label>
+          </div>
+          <div class="invalid-feedback" id="choix-erreur"></div>
+        </fieldset>
+
+        <!-- Boutons utilitaires, alignés à gauche, largeur naturelle même sur mobile ;
+             Précédent puis Suivant ; « Soumettre » remplace « Suivant » à la dernière étape -->
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary btn-squared">Précédent</button>
+          <button type="submit" class="btn btn-primary btn-squared">Suivant</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<!-- ===== Encadré : placé sous les étapes (bureau) ou dans le panneau des étapes (tablette, mobile) ===== -->
+<div id="encadre">
+  <div class="encart encart-light">
+    <h2 class="encart-title h4"><!-- À REMPLACER -->À lire</h2>
+    <div class="encart-body">
+      <p>Information utile en marge du formulaire.</p>
+      <a href="#">Lien vers la page de démarche</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Panneau des étapes (tablette et mobile) ===== -->
+<div class="modal" id="modal-etapes" tabindex="-1" role="dialog" aria-labelledby="modal-etapes-titre" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="sr-only" id="modal-etapes-titre">Étapes de la demande</h2>
+        <button type="button" class="btn-close close" data-dismiss="modal" aria-label="Fermer"><span class="icon icon-x" aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body p-0">
+        <nav class="nav-menu-items nav-wizard" aria-label="Étapes de la demande"><ul class="menu-items menu-items-column" id="steps-list-panel"></ul></nav>
+        <div id="encadre-slot-panel"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Comportements (accordéon, menu déroulant, modale, info-bulle, onglets) : API data-toggle de Bootstrap 4 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  $(function () { $('[data-toggle="tooltip"]').tooltip(); $('[data-toggle="popover"]').popover(); });
+  // Même liste d'étapes dans le panneau
+  document.getElementById("steps-list-panel").innerHTML = document.getElementById("steps-list").innerHTML;
+  // Encadré : un seul nœud, déplacé selon la largeur (ids uniques)
+  const desktop = window.matchMedia("(min-width: 992px)");
+  const placeEncadre = () => (desktop.matches ? document.getElementById("encadre-slot-desktop") : document.getElementById("encadre-slot-panel")).appendChild(document.getElementById("encadre"));
+  desktop.addEventListener("change", placeEncadre);
+  placeEncadre();
+</script>
+</body>
+</html>

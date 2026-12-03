@@ -1,0 +1,24 @@
+<!-- Hochelaga — Sélecteur — balisage officiel (boîte à outils HTML/CSS)
+     Source : https://zeroheight.com/575tugn0n/p/44f0a9
+     Les classes pl-* servent uniquement à la mise en page de la démo Zeroheight : ne pas les reprendre. -->
+<h4>États</h4>
+<div class="row list-unstyled">
+  <div class="col-xs-6 col-md-4">
+    <div class="form-group ">
+      <label for="custom-select">Libellé défaut</label>
+      <small id="custom-select-help-text" class="form-text">Texte d'assistance.</small>
+      <select class="custom-select " name="custom-select" id="custom-select" aria-describedby="custom-select-help-text">
+        <option value="">Option par défaut</option>
+          <option value="option-1">Option 1</option>           <option value="option-2">Option 2</option>       </select>
+    </div>
+  </div>
+ <div class="col-xs-6 col-md-4">
+    <div class="form-group ">
+      <label for="custom-select-validation">Invalide</label>
+      <select class="custom-select is-invalid" name="custom-select-validation" id="custom-select-validation" aria-describedby="custom-select-error-text" required>
+        <option value="">Option par défaut</option>
+          <option value="option-1">Option 1</option>           <option value="option-2">Option 2</option>       </select>
+      <div class="invalid-feedback" id="custom-select-error-text">Texte d'erreur personnalisé.</div>
+    </div>
+  </div>
+</div>

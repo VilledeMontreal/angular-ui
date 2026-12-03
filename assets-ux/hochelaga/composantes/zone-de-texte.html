@@ -1,0 +1,29 @@
+<!-- Hochelaga — Zone de texte — balisage officiel (boîte à outils HTML/CSS)
+     Source : https://zeroheight.com/575tugn0n/p/308f15
+     Les classes pl-* servent uniquement à la mise en page de la démo Zeroheight : ne pas les reprendre. -->
+<!-- You can add any package dependencies from the code section of styleguide settings -->
+
+<h4>États</h4>
+<div class="row">
+  <div class="col-xs-6 col-md-4">
+    <div class="form-group ">
+      <label for="form-control-textarea-default">Libellé défaut</label>
+      <small id="form-group-textearea-help-text" class="form-text">Texte d'assistance.</small>
+      <textarea class="form-control " id="form-control-textarea-default" placeholder="Place réservée" rows="5" aria-describedby="form-group-textearea-help-text"></textarea>
+    </div>
+  </div>
+  <div class="col-xs-6 col-md-4">
+    <div class="form-group form-group-required">
+      <label for="form-control-textarea-default-validation">Invalide</label>
+      <textarea class="form-control is-invalid" id="form-control-textarea-default-validation" placeholder="Place réservée" rows="5" aria-describedby="form-group-textarea-error-text" required></textarea>
+      <div class="invalid-feedback" id=form-group-textarea-error-text>Message d'erreur personnalisé.</div>
+    </div>
+  </div>
+  <div class="col-xs-6 col-md-4">
+    <div class="form-group ">
+      <label for="form-control-textarea-default-state">Désactivé</label>
+      <small id="form-group-textearea-help-text" class="form-text">Texte d'assistance.</small>
+      <textarea class="form-control " id="form-control-textarea-default-state" placeholder="Place réservée" rows="5" aria-describedby="form-group-textarea-disabled-error-text" disabled></textarea>
+    </div>
+  </div>
+</div>

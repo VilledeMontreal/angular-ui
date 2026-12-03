@@ -90,6 +90,17 @@ export const Counter = {
   }
 };
 
+export const ErrorState = {
+  name: 'Error',
+  render: Template,
+  args: {
+    label: 'Courriel',
+    value: 'nom@exemple',
+    error: true,
+    errorMessage: 'Entrez une adresse courriel valide.'
+  }
+};
+
 export const Disabled = {
   render: Template,
   args: {

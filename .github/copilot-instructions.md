@@ -5,6 +5,7 @@
 Appliquer ces instructions à toute conception, revue ou correction d'un écran, parcours, formulaire, composant ou fonctionnalité visible par l'utilisateur, même si la demande ne mentionne pas explicitement l'UX.
 
 Déduire le mode de travail :
+
 1. **Concevoir** une nouvelle interface ou un nouveau parcours.
 2. **Auditer** une interface existante.
 3. **Corriger** le code à partir de constats priorisés.
@@ -95,11 +96,16 @@ Format du rapport :
 
 ```markdown
 # Audit UX — [nom]
+
 ## Résumé
+
 ## Constats
-| # | Gravité | Écran / emplacement | Problème | Principe enfreint | Recommandation |
-|---|---|---|---|---|---|
+
+| #   | Gravité | Écran / emplacement | Problème | Principe enfreint | Recommandation |
+| --- | ------- | ------------------- | -------- | ----------------- | -------------- |
+
 ## Ce qui fonctionne bien
+
 ## Prochaines étapes
 ```
 

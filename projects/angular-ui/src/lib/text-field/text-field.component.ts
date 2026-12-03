@@ -16,10 +16,11 @@ import {
   ViewEncapsulation
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { BaoCounterTextState } from '../common-components/counter-text/counterText.component';
 
 let textFieldNextUniqueId = 0;
 
-export type BaoTextFieldCounterState = 'default' | 'valid' | 'error';
+export type BaoTextFieldCounterState = BaoCounterTextState;
 
 @Component({
   standalone: false,

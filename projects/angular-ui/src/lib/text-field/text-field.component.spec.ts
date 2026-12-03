@@ -182,6 +182,19 @@ describe('BaoTextFieldComponent', () => {
     );
   });
 
+  it('only sets aria-controls on the info button while the panel is open', () => {
+    const infoButton = fixture.debugElement.query(
+      By.css('.bao-text-field-info-button')
+    ).nativeElement;
+    expect(infoButton.getAttribute('aria-controls')).toBeNull();
+
+    infoButton.click();
+    fixture.detectChanges();
+    const controlsId = infoButton.getAttribute('aria-controls');
+    expect(controlsId).not.toBeNull();
+    expect(document.getElementById(controlsId as string)).not.toBeNull();
+  });
+
   it('disables the input when the control is disabled', () => {
     host.control.disable();
     fixture.detectChanges();

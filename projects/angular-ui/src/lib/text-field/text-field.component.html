@@ -17,7 +17,7 @@
       type="button"
       class="bao-text-field-info-button"
       [attr.aria-expanded]="infoOpen"
-      [attr.aria-controls]="infoId"
+      [attr.aria-controls]="infoOpen ? infoId : null"
       (click)="toggleInfo()"
     >
       <bao-icon svgIcon="icon-info" size="x-small"></bao-icon>

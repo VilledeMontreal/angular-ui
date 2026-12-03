@@ -1,0 +1,146 @@
+@import '../core/colors';
+
+// Hochelaga, variante utilitaire : police Montreal, arrondi Medium (4 px) pour une hauteur de 40 px.
+.bao-text-field {
+  display: block;
+  font-family: 'Montreal', Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: $neutral-primary;
+
+  .bao-text-field-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+
+    // Le libellé et le bouton d'aide partagent la première ligne ; les autres blocs prennent toute la largeur.
+    > * {
+      flex: 0 0 100%;
+    }
+
+    > .bao-text-field-label,
+    > .bao-text-field-info-button {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    > .bao-text-field-info-button {
+      align-self: flex-start;
+    }
+
+    // L'espacement sous le libellé vient de bao-label ; les autres blocs sont espacés de 0.5rem.
+    > * + * {
+      margin-top: 0.5rem;
+    }
+
+    > .bao-text-field-label + *,
+    > .bao-text-field-label + .bao-text-field-info-button + * {
+      margin-top: 0;
+    }
+  }
+
+  .bao-text-field-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .bao-text-field-info-button,
+  .bao-text-field-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0.25rem;
+    color: $neutral-secondary;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 2px $neutral-ground,
+        0 0 0 4px $informative-reversed;
+    }
+  }
+
+  .bao-text-field-info-panel {
+    padding: 0.5rem 0.75rem;
+    background: $informative-light;
+    color: $neutral-primary;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .bao-text-field-hint {
+    display: block;
+  }
+
+  .bao-text-field-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .bao-text-field-input {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+    font: inherit;
+    color: $neutral-primary;
+    background: $neutral-ground;
+    border: 1px solid $neutral-secondary;
+    border-radius: 0.25rem;
+
+    &::placeholder {
+      color: $neutral-secondary;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 2px $neutral-ground,
+        0 0 0 4px $informative-reversed;
+    }
+
+    &:disabled {
+      background: $neutral-underground;
+      color: $neutral-secondary;
+      border-color: $neutral-secondary;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .bao-text-field-input {
+      min-height: 44px;
+    }
+  }
+
+  .bao-text-field-clear {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $action;
+
+    &:hover {
+      color: $action-darker;
+    }
+  }
+
+  .bao-text-field-wrapper.bao-text-field-error .bao-text-field-input {
+    border-color: $negative;
+  }
+}

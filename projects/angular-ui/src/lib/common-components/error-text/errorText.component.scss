@@ -1,6 +1,9 @@
 @import '../../core/colors';
 
 .bao-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
   color: $negative;
   font-weight: bold;
   font-size: 0.875rem;

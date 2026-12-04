@@ -8,7 +8,16 @@ import { Component, ViewEncapsulation } from '@angular/core';
 @Component({
   standalone: false,
   selector: 'bao-error, [bao-error]',
-  template: '<div class="bao-error"><ng-content></ng-content></div>',
+  template: `
+    <div class="bao-error">
+      <bao-icon
+        svgIcon="icon-exclamation"
+        size="xx-small"
+        title="Erreur"
+      ></bao-icon>
+      <span class="bao-error-content"><ng-content></ng-content></span>
+    </div>
+  `,
   styleUrls: ['./errorText.component.scss'],
   encapsulation: ViewEncapsulation.None
 })

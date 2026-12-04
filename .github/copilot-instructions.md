@@ -46,12 +46,7 @@ Dans un projet Hochelaga :
 - Les règles Hochelaga priment sur les recommandations génériques, sauf lorsqu'elles causent un manquement WCAG 2.2 AA.
 - Nommer les composants avec leur appellation Hochelaga afin qu'ils soient retrouvables dans Figma et Zeroheight.
 - Considérer comme un écart : composant maison lorsqu'un composant Hochelaga existe, couleur codée en dur, imitation de composant, faux logo ou mauvais état actif.
-- Avant d'écrire du code, consulter `references-ux/hochelaga-implementation.md`.
-- Copier et adapter le balisage officiel disponible dans `assets-ux-ux/hochelaga/composantes/` au lieu de redessiner le composant.
-- Pour un service citoyen à étapes, partir de `assets-ux/hochelaga/gabarit-service-numerique.html`.
-- Consulter `references-ux-ux/hochelaga.md` pour les fondations, espacements, formulaires, erreurs, dates et écarts documentés.
-- Consulter `references-ux/hochelaga-composantes.md` pour choisir entre les composants et variantes.
-- Si Figma est impliqué, consulter `references-ux/hochelaga-figma.md`. Utiliser la librairie **VDM - Librairie V2 + IA**, le fichier **VDM - Librairie V2 - IA**, et construire en mode **vdm - Open Sans**. Ne pas utiliser l'ancienne librairie.
+- Si Figma est impliqué, utiliser la librairie **VDM - Librairie V2 + IA**, le fichier **VDM - Librairie V2 - IA**, et construire en mode **vdm - Open Sans**. Ne pas utiliser l'ancienne librairie.
 
 ## Concevoir
 
@@ -61,10 +56,10 @@ Pour une nouvelle interface ou fonctionnalité :
 2. Poser une question uniquement si une information manquante change matériellement la conception; sinon, annoncer les hypothèses et avancer.
 3. Décrire le parcours du point d'entrée au résultat, en réduisant les étapes et décisions inutiles.
 4. Structurer l'écran avec une action principale claire, des regroupements logiques, un ordre de lecture cohérent, des titres hiérarchisés et des régions sémantiques.
-5. Réutiliser les patrons documentés dans `references-ux/patrons-interaction.md` et `references-ux/formulaires.md`.
+5. Réutiliser les patrons d'interaction et de formulaire déjà présents dans la librairie.
 6. Prévoir tous les états pertinents.
-7. Rédiger les libellés, erreurs, états vides et confirmations selon `references-ux/redaction-ux.md`.
-8. Intégrer dès le départ le clavier, le focus, les contrastes, les alternatives textuelles et les cibles tactiles selon `references-ux/accessibilite-wcag.md`.
+7. Rédiger les libellés, erreurs, états vides et confirmations en français clair et concis.
+8. Intégrer dès le départ le clavier, le focus, les contrastes, les alternatives textuelles et les cibles tactiles selon WCAG 2.2 AA.
 9. Si du code est demandé, implémenter après la conception et conserver le comportement accessible du balisage de référence.
 
 Format de livraison recommandé :
@@ -135,17 +130,3 @@ Avant de livrer :
 - Les cibles ont au moins **24 × 24 px**, idéalement **44 × 44 px** sur mobile.
 - Le contenu est clair, concis et rédigé dans la langue de l'utilisateur.
 - L'interface reste utilisable à **320 px** de largeur et à **200 %** de zoom.
-
-## Références à consulter selon la tâche
-
-Ne charger que les références pertinentes :
-
-- `references-ux/heuristiques.md` : heuristiques de Nielsen et lois UX.
-- `references-ux/accessibilite-wcag.md` : critères WCAG 2.2 A et AA.
-- `references-ux/formulaires.md` : champs, validation, erreurs et formulaires multi-étapes.
-- `references-ux/patrons-interaction.md` : navigation, rétroaction, états, modales, tableaux et mobile.
-- `references-ux/redaction-ux.md` : microtexte, erreurs et français.
-- `references-ux/hochelaga.md` : fondations, formulaires et espacements Hochelaga.
-- `references-ux/hochelaga-composantes.md` : choix et règles des composants Hochelaga.
-- `references-ux/hochelaga-implementation.md` : implémentation et balisage officiel.
-- `references-ux/hochelaga-figma.md` : conception, audit et implémentation Figma.

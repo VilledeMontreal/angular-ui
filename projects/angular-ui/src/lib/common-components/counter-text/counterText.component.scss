@@ -1,0 +1,19 @@
+@import '../../core/colors';
+
+.bao-counter {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: $neutral-secondary;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+
+  &[data-state='valid'] {
+    color: $positive;
+  }
+
+  &[data-state='error'] {
+    color: $negative;
+    font-weight: bold;
+  }
+}

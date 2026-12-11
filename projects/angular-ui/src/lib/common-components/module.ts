@@ -5,12 +5,15 @@
  */
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { BaoIconModule } from '../icon/module';
+import { BaoCounterTextComponent } from './counter-text/counterText.component';
 import { BaoErrorTextComponent } from './error-text/errorText.component';
 import { BaoGuidingTextComponent } from './guiding-text/guidingText.component';
 import { BaoLabelTextComponent } from './label-text/labelText.component';
 import { BaoTitleTextComponent } from './title-text/titleText.component';
 
 const DIRECTIVES = [
+  BaoCounterTextComponent,
   BaoErrorTextComponent,
   BaoGuidingTextComponent,
   BaoLabelTextComponent,
@@ -18,7 +21,7 @@ const DIRECTIVES = [
 ];
 
 @NgModule({
-  imports: [CommonModule],
+  imports: [CommonModule, BaoIconModule],
   declarations: DIRECTIVES,
   exports: DIRECTIVES
 })

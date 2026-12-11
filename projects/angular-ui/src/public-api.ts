@@ -28,3 +28,4 @@ export * from './lib/summary/index';
 export * from './lib/system-header';
 export * from './lib/tabs';
 export * from './lib/tag/index';
+export * from './lib/text-field/index';

@@ -26,6 +26,7 @@ import { BaoSummaryModule } from './summary';
 import { BaoSystemHeaderModule } from './system-header';
 import { BaoTabsModule } from './tabs';
 import { BaoTagModule } from './tag';
+import { BaoTextFieldModule } from './text-field';
 
 @NgModule({
   imports: [
@@ -58,7 +59,8 @@ import { BaoTagModule } from './tag';
     BaoSnackBarModule,
     BaoSystemHeaderModule,
     BaoMessageBarModule,
-    BaoPaginationModule
+    BaoPaginationModule,
+    BaoTextFieldModule
   ]
 })
 export class BaoModule {}

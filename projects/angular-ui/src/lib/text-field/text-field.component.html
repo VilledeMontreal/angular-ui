@@ -1,0 +1,75 @@
+<div
+  class="bao-text-field-wrapper"
+  [class.bao-text-field-error]="isInvalid"
+  [class.bao-text-field-filled]="isFilled"
+  (keydown.escape)="closeInfo()"
+>
+  <label
+    bao-label
+    class="bao-text-field-label"
+    [class.bao-text-field-visually-hidden]="labelHidden"
+    [required]="required"
+    [attr.for]="id"
+    >{{ label }}</label
+  >
+  @if (infoText) {
+    <button
+      type="button"
+      class="bao-text-field-info-button"
+      [attr.aria-expanded]="infoOpen"
+      [attr.aria-controls]="infoOpen ? infoId : null"
+      (click)="toggleInfo()"
+    >
+      <bao-icon svgIcon="icon-info" size="x-small"></bao-icon>
+      <span class="bao-text-field-visually-hidden">Plus d'information</span>
+    </button>
+  }
+
+  @if (infoOpen && infoText) {
+    <div [id]="infoId" class="bao-text-field-info-panel">{{ infoText }}</div>
+  }
+
+  @if (hint) {
+    <bao-guiding-text [id]="hintId" class="bao-text-field-hint">{{
+      hint
+    }}</bao-guiding-text>
+  }
+
+  <div class="bao-text-field-control">
+    <input
+      #input
+      class="bao-text-field-input"
+      type="text"
+      [id]="id"
+      [value]="value"
+      [attr.placeholder]="placeholder || null"
+      [required]="required"
+      [disabled]="disabled"
+      [attr.aria-invalid]="isInvalid ? 'true' : null"
+      [attr.aria-describedby]="describedBy"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+    />
+    @if (showClear) {
+      <button type="button" class="bao-text-field-clear" (click)="clear()">
+        <span class="bao-text-field-visually-hidden">Vider le champ</span>
+        <bao-icon svgIcon="icon-x-circle" size="x-small"></bao-icon>
+      </button>
+    }
+  </div>
+
+  @if (maxLength !== undefined && maxLength !== null) {
+    <bao-counter
+      [id]="counterId"
+      class="bao-text-field-counter"
+      [state]="counterState"
+      >{{ counterText }}</bao-counter
+    >
+  }
+
+  @if (error && errorMessage) {
+    <bao-error [id]="errorId" class="bao-text-field-error-message">{{
+      errorMessage
+    }}</bao-error>
+  }
+</div>
